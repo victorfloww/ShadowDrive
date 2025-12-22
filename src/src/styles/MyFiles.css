@@ -1,0 +1,149 @@
+.files-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.files-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.files-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.files-subtitle {
+  margin: 0.35rem 0 0;
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.files-refresh {
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.files-refresh:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.files-warning,
+.files-empty {
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.files-warning {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.files-warningTitle {
+  margin: 0;
+  font-weight: 800;
+  color: #991b1b;
+}
+
+.files-warningText {
+  margin: 0.3rem 0 0;
+  color: #991b1b;
+  font-size: 0.9rem;
+}
+
+.files-empty {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+.files-emptyTitle {
+  margin: 0;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.files-emptyText {
+  margin: 0.3rem 0 0;
+  color: #1e3a8a;
+  font-size: 0.9rem;
+}
+
+.files-tableWrap {
+  overflow: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.files-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 840px;
+}
+
+.files-table th,
+.files-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.9rem;
+}
+
+.files-table th {
+  background: #f9fafb;
+  font-weight: 800;
+  color: #111827;
+}
+
+.files-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+.files-clip {
+  word-break: break-all;
+  max-width: 300px;
+}
+
+.files-actionsCell {
+  width: 180px;
+}
+
+.files-action {
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.files-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.files-error {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: #991b1b;
+  word-break: break-word;
+}
+
