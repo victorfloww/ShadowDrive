@@ -1,110 +1,144 @@
-# FHEVM Hardhat Template
+# ShadowDrive
 
-A Hardhat-based template for developing Fully Homomorphic Encryption (FHE) enabled Solidity smart contracts using the
-FHEVM protocol by Zama.
+ShadowDrive is a privacy-forward file registry that stores encrypted file references on-chain using Zama FHEVM. Users
+upload a file locally, receive a pseudo IPFS hash, encrypt that hash with a random 6-digit key, and store the encrypted
+data plus a fully homomorphic encrypted key on-chain for later retrieval and decryption.
 
-## Quick Start
+## Why ShadowDrive
 
-For detailed instructions see:
-[FHEVM Hardhat Quick Start Tutorial](https://docs.zama.ai/protocol/solidity-guides/getting-started/quick-start-tutorial)
+Centralized file registries expose sensitive metadata and are hard to audit. ShadowDrive solves this by:
+- Keeping decryption keys encrypted on-chain with FHE.
+- Storing only encrypted IPFS references instead of plaintext locations.
+- Providing an auditable, user-controlled record of file metadata.
+
+## Problems Solved
+
+- Privacy leakage from plaintext file references.
+- Unverifiable, off-chain file lists that can be altered or deleted.
+- Key management complexity for end users; a simple 6-digit key is generated and protected with FHE.
+- Lack of a clear audit trail for file ownership and access history.
+
+## Key Advantages
+
+- On-chain confidentiality for the decryption key using Zama FHEVM.
+- Simple user flow: select file, upload (pseudo), store, and decrypt on demand.
+- Deterministic, verifiable file registry with clear ownership.
+- Clean separation of concerns: UI, crypto, and chain storage.
+- No reliance on localstorage or frontend environment variables.
+
+## End-to-End Workflow
+
+1. User selects a local file in the UI.
+2. The app performs a pseudo upload and generates a random IPFS-like hash.
+3. A random 6-digit number A is created locally.
+4. The IPFS hash is encrypted with A to produce an encrypted hash.
+5. A is encrypted using Zama FHE and submitted on-chain.
+6. The contract stores: filename, encrypted hash, encrypted A.
+7. The UI lists all files for a user. On decrypt:
+   - A is homomorphically decrypted.
+   - The IPFS hash is decrypted using A.
+
+## Architecture Overview
+
+- Frontend: React + Vite UI for file selection, upload, list, and decrypt.
+- Chain storage: Solidity contracts on FHEVM-compatible networks.
+- Crypto flow: Local symmetric encryption for the hash; FHE encryption for the key.
+
+## Smart Contract Design Notes
+
+- View methods accept explicit addresses and do not depend on `msg.sender`.
+- Only encrypted keys are stored on-chain; plaintext keys never leave the client.
+- Contract state contains filename, encrypted hash, and encrypted A.
+
+## Frontend Implementation Notes
+
+- Contract reads use `viem`; writes use `ethers`.
+- No localhost network is used in the frontend.
+- No localstorage usage.
+- No frontend environment variables.
+- No `.json` files are imported or created in the frontend.
+
+## Technology Stack
+
+- Smart contracts: Solidity + Hardhat
+- FHEVM: Zama FHEVM contracts and relayer flow
+- Frontend: React + Vite
+- Wallet connection: Rainbow
+- Reads: viem
+- Writes: ethers
+- Package management: npm
+
+## Project Structure
+
+```
+contracts/    Smart contract source files
+deploy/       Deployment scripts
+tasks/        Hardhat tasks
+test/         Contract tests
+src/          Frontend application
+```
+
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js**: Version 20 or higher
-- **npm or yarn/pnpm**: Package manager
+- Node.js 20+
+- npm
 
-### Installation
+### Install Dependencies
 
-1. **Install dependencies**
-
-   ```bash
-   npm install
-   ```
-
-2. **Set up environment variables**
-
-   ```bash
-   npx hardhat vars set MNEMONIC
-
-   # Set your Infura API key for network access
-   npx hardhat vars set INFURA_API_KEY
-
-   # Optional: Set Etherscan API key for contract verification
-   npx hardhat vars set ETHERSCAN_API_KEY
-   ```
-
-3. **Compile and test**
-
-   ```bash
-   npm run compile
-   npm run test
-   ```
-
-4. **Deploy to local network**
-
-   ```bash
-   # Start a local FHEVM-ready node
-   npx hardhat node
-   # Deploy to local network
-   npx hardhat deploy --network localhost
-   ```
-
-5. **Deploy to Sepolia Testnet**
-
-   ```bash
-   # Deploy to Sepolia
-   npx hardhat deploy --network sepolia
-   # Verify contract on Etherscan
-   npx hardhat verify --network sepolia <CONTRACT_ADDRESS>
-   ```
-
-6. **Test on Sepolia Testnet**
-
-   ```bash
-   # Once deployed, you can run a simple test on Sepolia.
-   npx hardhat test --network sepolia
-   ```
-
-## 📁 Project Structure
-
-```
-fhevm-hardhat-template/
-├── contracts/           # Smart contract source files
-│   └── FHECounter.sol   # Example FHE counter contract
-├── deploy/              # Deployment scripts
-├── tasks/               # Hardhat custom tasks
-├── test/                # Test files
-├── hardhat.config.ts    # Hardhat configuration
-└── package.json         # Dependencies and scripts
+```bash
+npm install
 ```
 
-## 📜 Available Scripts
+### Build and Test
 
-| Script             | Description              |
-| ------------------ | ------------------------ |
-| `npm run compile`  | Compile all contracts    |
-| `npm run test`     | Run all tests            |
-| `npm run coverage` | Generate coverage report |
-| `npm run lint`     | Run linting checks       |
-| `npm run clean`    | Clean build artifacts    |
+```bash
+npm run compile
+npm run test
+```
 
-## 📚 Documentation
+### Local Development Deployment
 
-- [FHEVM Documentation](https://docs.zama.ai/fhevm)
-- [FHEVM Hardhat Setup Guide](https://docs.zama.ai/protocol/solidity-guides/getting-started/setup)
-- [FHEVM Testing Guide](https://docs.zama.ai/protocol/solidity-guides/development-guide/hardhat/write_test)
-- [FHEVM Hardhat Plugin](https://docs.zama.ai/protocol/solidity-guides/development-guide/hardhat)
+```bash
+npx hardhat node
+npx hardhat deploy --network localhost
+```
 
-## 📄 License
+### Sepolia Deployment
 
-This project is licensed under the BSD-3-Clause-Clear License. See the [LICENSE](LICENSE) file for details.
+Deployment uses a private key and an Infura API key set in `.env`:
 
-## 🆘 Support
+```
+PRIVATE_KEY=...
+INFURA_API_KEY=...
+```
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/zama-ai/fhevm/issues)
-- **Documentation**: [FHEVM Docs](https://docs.zama.ai)
-- **Community**: [Zama Discord](https://discord.gg/zama)
+Then deploy:
 
----
+```bash
+npx hardhat deploy --network sepolia
+```
 
-**Built with ❤️ by the Zama team**
+## Security and Privacy Considerations
+
+- The IPFS hash is not stored in plaintext; it is encrypted with A.
+- A is only stored on-chain in encrypted form using FHE.
+- Filenames are stored in plaintext and may reveal metadata.
+- The 6-digit key is intentionally simple; it is protected by FHE but could be strengthened in future versions.
+- Pseudo IPFS upload is not a real file storage layer; it is a deterministic placeholder for now.
+
+## Future Roadmap
+
+- Replace pseudo IPFS upload with real IPFS pinning.
+- Strengthen key derivation (e.g., larger entropy and KDF).
+- Add optional metadata encryption and filename obfuscation.
+- Implement access control for shared file records.
+- Add file indexing and search with privacy-preserving filters.
+- Improve gas efficiency and add contract-level events for analytics.
+- UX improvements for bulk uploads and file history auditing.
+- Security audit and formal verification for contract logic.
+
+## License
+
+BSD-3-Clause-Clear. See `LICENSE`.
